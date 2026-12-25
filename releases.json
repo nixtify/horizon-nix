@@ -1,0 +1,30 @@
+{
+  "_comment": "Pins written by scripts/update.py from Horizon's signed SHA256SUMS. An empty hash means: not pinned yet, run python3 scripts/update.py.",
+  "launcher": {
+    "tag": "launcher@0.2.109",
+    "version": "0.2.109",
+    "assets": {
+      "horizon-launcher-linux-x86_64.tar.gz": "sha256-3vH+vY8aMPEI2BrjIbm2h9SXEVBInMm0q4//QxfYsUU="
+    }
+  },
+  "release": {
+    "tag": "v0.2.97",
+    "version": "0.2.97",
+    "assets": {
+      "horizon-linux-x86_64.tar.gz": "sha256-FuYveprJXWvniOks1ftQpWmSbSN4UxpODqOgcze3nBE=",
+      "horizon-server-linux-x86_64.tar.gz": "sha256-V0IttGUz4HcnfvFQXcwDgF1S0V86ITIAVpEYw2xffMk="
+    }
+  },
+  "nightly": {
+    "tag": "nightly-2026-11-22",
+    "version": "nightly-2026-11-22",
+    "assets": {
+      "horizon-linux-x86_64.tar.gz": "sha256-HQh9FmHwHAyZfF65oy5OGheDpwCUcgMrnLrLEQp7Sq0=",
+      "horizon-server-linux-x86_64.tar.gz": "sha256-YkCOHEHiH7JRwOxQGYMl3WxfitMJZBeme0SJ7noqM7c="
+    }
+  },
+  "icon": {
+    "commit": "81403ce81cf2dd87fb14e21715aa1c04a4606e19",
+    "hash": "sha256-/vuAihbJnOBLt3/65WFUhgOmd22419cedr7Oo0EShaE="
+  }
+}
