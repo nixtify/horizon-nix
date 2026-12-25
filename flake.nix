@@ -11,7 +11,7 @@
       inherit (pkgs) lib;
       horizon = import ./nix/lib.nix { inherit pkgs; };
 
-      packageSet = {
+      packagesFor = pkgs: {
         # The launcher installs and starts the game; it has a single (release) channel.
         horizon-launcher = import ./nix/launcher.nix { inherit pkgs; };
         # Game archive of the latest numbered release (GitHub release) and of the latest Nightly.
@@ -20,6 +20,7 @@
         horizon-server = import ./nix/server.nix { inherit pkgs; channel = "release"; };
         horizon-server-nightly = import ./nix/server.nix { inherit pkgs; channel = "nightly"; };
       };
+      packageSet = packagesFor pkgs;
     in
     {
       packages.${system} = packageSet // {
@@ -49,22 +50,19 @@
               ' > /dev/null
           touch "$out"
         '';
+
+        # The module builds with the Nixpkgs of the host, or with the locked one on request.
+        module = import ./tests/module.nix {
+          inherit pkgs self;
+          inherit (nixpkgs.lib) nixosSystem;
+        };
       }
       # Package builds need the hashes written by scripts/update.py.
       // lib.optionalAttrs horizon.allPinned packageSet;
 
       overlays.default =
         final: _prev:
-        lib.optionalAttrs (final.stdenv.hostPlatform.system == system) (
-          lib.mapAttrs (_: _: null) packageSet
-          // {
-            horizon-launcher = import ./nix/launcher.nix { pkgs = final; };
-            horizon = import ./nix/game.nix { pkgs = final; channel = "release"; };
-            horizon-nightly = import ./nix/game.nix { pkgs = final; channel = "nightly"; };
-            horizon-server = import ./nix/server.nix { pkgs = final; channel = "release"; };
-            horizon-server-nightly = import ./nix/server.nix { pkgs = final; channel = "nightly"; };
-          }
-        );
+        lib.optionalAttrs (final.stdenv.hostPlatform.system == system) (packagesFor final);
 
       nixosModules.default =
         {
@@ -77,7 +75,24 @@
           cfg = config.programs.horizon;
           hostSystem = pkgs.stdenv.hostPlatform.system;
           suffix = if cfg.channel == "nightly" then "-nightly" else "";
-          packages = self.packages.${system};
+          # Built with the host's Nixpkgs, so libraries are shared with the rest of the system.
+          packages = packagesFor pkgs;
+          packageOption =
+            base: what:
+            let
+              name = if base == "horizon-launcher" then base else base + suffix;
+            in
+            lib.mkOption {
+              type = lib.types.package;
+              default = packages.${name};
+              defaultText = lib.literalMD "`${base}` (from the selected channel) built with the `pkgs` of this configuration";
+              example = lib.literalExpression "inputs.horizon-nix.packages.x86_64-linux.${base}";
+              description = ''
+                The ${what} package. By default its libraries come from the `pkgs` of this
+                configuration. Set it to the example to use the Nixpkgs revision this flake was
+                tested with instead.
+              '';
+            };
         in
         {
           options.programs.horizon = {
@@ -102,6 +117,12 @@
               description = "Install the Horizon launcher (it downloads and prepares the game itself).";
             };
 
+            launcher.package = packageOption "horizon-launcher" "launcher";
+
+            game.package = packageOption "horizon" "game";
+
+            server.package = packageOption "horizon-server" "server";
+
             game.enable = lib.mkOption {
               type = lib.types.bool;
               default = false;
@@ -124,9 +145,9 @@
             ];
 
             environment.systemPackages = lib.optionals (hostSystem == system) (
-              lib.optional cfg.launcher.enable packages.horizon-launcher
-              ++ lib.optional cfg.game.enable packages."horizon${suffix}"
-              ++ lib.optional cfg.server.enable packages."horizon-server${suffix}"
+              lib.optional cfg.launcher.enable cfg.launcher.package
+              ++ lib.optional cfg.game.enable cfg.game.package
+              ++ lib.optional cfg.server.enable cfg.server.package
             );
 
             # The graphics driver is the host's; the packages only load it.

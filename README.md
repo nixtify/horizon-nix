@@ -55,6 +55,16 @@ That installs the launcher and enables graphics. The rest is optional:
 | `server.enable` | `false` | Dedicated server |
 | `channel` | `"release"` | `"release"` or `"nightly"`, for game and server |
 
+The module uses the Nixpkgs of your own configuration, so libraries are shared with the rest of your system instead of being installed a second time. `nix run` and `nix profile` use the tested revision from this repository.
+
+If your Nixpkgs ever causes trouble, switch back to the tested build:
+
+```nix
+programs.horizon.launcher.package = inputs.horizon-nix.packages.${pkgs.stdenv.hostPlatform.system}.horizon-launcher;
+```
+
+`game.package` and `server.package` work the same way.
+
 ## Channels
 
 | | Release | Nightly |

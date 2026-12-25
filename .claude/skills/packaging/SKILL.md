@@ -11,6 +11,8 @@ description: How the Horizon binaries run under Nix. Use when changing nix/*.nix
 - `HORIZON_LAUNCHER_NO_SELF_UPDATE=1`: the launcher is updated through this flake. It still manages the game in `~/.local/share/horizon`.
 - `HORIZON_LAUNCHER_DESKTOP_EXEC=horizon-launcher`: menu entries must start the wrapper, not the raw binary.
 - `PKG_CONFIG_PATH` is set by hand, because `buildFHSEnv` exports only `/usr/lib/pkgconfig`. The launcher's native build needs it to find ALSA and libudev.
+- `SSL_CERT_FILE` is searched at start, because the host's `/etc` is visible inside the environment and distributions name the bundle differently.
+- A graphics driver under `/run/opengl-driver` is required. Without one the launcher stops with "Failed to create surface".
 
 ## Game and server (`nix/game.nix`, `nix/server.nix`)
 

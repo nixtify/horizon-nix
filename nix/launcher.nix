@@ -74,7 +74,15 @@ let
     # only runs inside the FHS environment (a bare name is looked up on PATH, as menus do).
     export HORIZON_LAUNCHER_DESKTOP_EXEC=horizon-launcher
     export PKG_CONFIG_PATH=${pkgConfigPath}''${PKG_CONFIG_PATH:+:$PKG_CONFIG_PATH}
-    export SSL_CERT_FILE=/etc/ssl/certs/ca-bundle.crt
+    # The host's /etc hides the one of this environment, and not every host has the same file name.
+    for certificates in "''${SSL_CERT_FILE:-}" /etc/ssl/certs/ca-bundle.crt /etc/ssl/certs/ca-certificates.crt \
+      ${pkgs.cacert}/etc/ssl/certs/ca-bundle.crt; do
+      if [ -r "$certificates" ]; then
+        export SSL_CERT_FILE="$certificates"
+        break
+      fi
+    done
+    unset certificates
   '';
 
   extraInstallCommands = ''
