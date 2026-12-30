@@ -1,10 +1,10 @@
 {
   "_comment": "Pins written by scripts/update.py from Horizon's signed SHA256SUMS. An empty hash means: not pinned yet, run python3 scripts/update.py.",
   "launcher": {
-    "tag": "launcher@0.2.152",
-    "version": "0.2.152",
+    "tag": "launcher@0.2.163",
+    "version": "0.2.163",
     "assets": {
-      "horizon-launcher-linux-x86_64.tar.gz": "sha256-YQtCD00jdVZf9NrbeajdUMi4WjWX6p43cN/JXREOJwg="
+      "horizon-launcher-linux-x86_64.tar.gz": "sha256-twn79reYqoDvt5RWhkLME1krlafhIt7Juv7PfuBUF/Y="
     }
   },
   "release": {
@@ -19,8 +19,8 @@
     "tag": "nightly-2026-12-28",
     "version": "nightly-2026-12-28",
     "assets": {
-      "horizon-linux-x86_64.tar.gz": "sha256-Aw2Nf8/GbK4bnnkgpefprb/wH9k22jnckoF+41dCd5o=",
-      "horizon-server-linux-x86_64.tar.gz": "sha256-ptOgrbyV/SPabEjKHdkLfMqRoluVFaLaTWMPkhYo92A="
+      "horizon-linux-x86_64.tar.gz": "sha256-FGz8zfcFw9nkSsV2NJAPlPVwolBIEcEemMIzyGSEjNI=",
+      "horizon-server-linux-x86_64.tar.gz": "sha256-HLXgK2aRmBBHCE6SHcza+9xszlMGSvKym+oqxIYkgug="
     }
   },
   "icon": {
